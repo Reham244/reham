@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reham | Full-Stack Developer &amp; QA Engineer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#about" class="flex items-center gap-2.5 font-semibold text-lg tracking-tight text-slate-900 dark:text-white">
+        <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-mono text-sm font-bold shadow-sm">R</span>
+        <span>Reham<span class="text-indigo-600 dark:text-indigo-400">.dev</span></span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a>
+        <a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Projects</a>
+        <a href="#qa-audit" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">QA &amp; Testing</a>
+        <a href="#skills" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions: Theme Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+        </button>
+        <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i class="fa-solid fa-bars text-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-3 pb-5 space-y-2">
+      <a href="#about" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">About</a>
+      <a href="#projects" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Projects</a>
+      <a href="#qa-audit" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">QA &amp; Testing</a>
+      <a href="#skills" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Skills</a>
+      <a href="#contact" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / About Section -->
+    <section id="about" class="py-16 sm:py-24 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Available for Full-Stack &amp; QA Engineering Roles
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight mb-6">
+            Hi, I’m Reham — <span class="text-indigo-600 dark:text-indigo-400">Full-Stack Developer</span> &amp; <span class="text-emerald-600 dark:text-emerald-400">QA Engineer</span>.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
+            I bridge software architecture, requirements engineering, and rigorous quality assurance to build reliable, user-centered web applications. From authoring detailed SRS documentation and normalized relational databases to executing end-to-end exploratory and RBAC security audits, I ensure software works seamlessly in production.
+          </p>
+
+          <!-- Quick Tech & Methodology Badges -->
+          <div class="flex flex-wrap gap-2 mb-9">
+            <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200">React &amp; TypeScript</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Node.js &amp; Express</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200">MySQL 8</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/50">QA &amp; Defect Triage</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/50">RBAC Security Auditing</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-mono font-medium bg-indigo-100/80 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/50">SRS &amp; Jira Agile</span>
+          </div>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-all">
+              <span>Explore My Work</span>
+              <i class="fa-solid fa-arrow-down text-xs"></i>
+            </a>
+            <a href="https://github.com/Reham244" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+              <i class="fa-brands fa-github text-base"></i>
+              <span>GitHub Profile</span>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              <span>Get in Touch</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Project 1: Full-Stack Development & System Architecture -->
+    <section id="projects" class="py-16 sm:py-20 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <p class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-semibold mb-2">Featured Engineering Case Study</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Full-Stack System Architecture</h2>
+        </div>
+
+        <!-- Project Card -->
+        <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="p-6 sm:p-8 lg:p-10">
+            <!-- Header Row -->
+            <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 mb-6">
+              <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-xs font-medium bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 mb-3">
+                  <i class="fa-solid fa-layer-group"></i>
+                  <span>Real-World Full-Stack &amp; Requirements Project</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">School Duty Management Platform</h3>
+              </div>
+
+              <!-- External & Interactive Links -->
+              <div class="flex flex-wrap items-center gap-2.5">
+                <a href="https://github.com/Reham244/duty-platform/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-slate-800 text-white hover:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
+                  <i class="fa-brands fa-github"></i>
+                  <span>GitHub README</span>
+                </a>
+                <a href="https://rehamhsn2002.atlassian.net/jira/software/projects/DUT/boards/3/backlog?atlOrigin=eyJpIjoiMzkzMWIyNGU1MmE5NDVhNWIwMDAwMmI1MmE2OGViOGIiLCJwIjoiaiJ9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors">
+                  <i class="fa-brands fa-jira"></i>
+                  <span>Jira Agile Board</span>
+                </a>
+                <button id="open-srs-modal" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors">
+                  <i class="fa-solid fa-file-lines"></i>
+                  <span>SRS &amp; Acceptance Highlights</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Summary -->
+            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+              Centralized web application replacing manual WhatsApp and paper-based school duty schedules with role-based scheduling, one-tap digital attendance cards, emergency substitutions, and live stage statistics across <strong class="font-semibold text-slate-800 dark:text-slate-100">Foundation, Elementary, Middle, and High</strong> stages.
+            </p>
+
+            <!-- Tech Stack Badges -->
+            <div class="flex flex-wrap gap-2 mb-8">
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">React</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">TypeScript</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Vite</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Node.js</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Express</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">MySQL 8</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Jira</span>
+            </div>
+
+            <!-- Key Deliverables Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+                <div class="flex items-center gap-2.5 font-semibold text-sm text-slate-900 dark:text-white mb-1.5">
+                  <i class="fa-solid fa-book text-indigo-600 dark:text-indigo-400"></i>
+                  <span>SRS &amp; Data Architecture</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Authored full Software Requirements Specification (SRS) &amp; Business Design covering <strong>71 functional requirements</strong>, <strong>20 non-functional requirements</strong>, business rules, and a <strong>9-table normalized ERD</strong>.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+                <div class="flex items-center gap-2.5 font-semibold text-sm text-slate-900 dark:text-white mb-1.5">
+                  <i class="fa-solid fa-shield-halved text-indigo-600 dark:text-indigo-400"></i>
+                  <span>Conflict-Free Scheduling &amp; RBAC</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Built scheduling validation preventing duplicate or overlapping assignments and enforcing role/stage access control across <strong>Teacher, Supervisor, Head of Stage, and Admin</strong> roles.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+                <div class="flex items-center gap-2.5 font-semibold text-sm text-slate-900 dark:text-white mb-1.5">
+                  <i class="fa-solid fa-arrows-rotate text-indigo-600 dark:text-indigo-400"></i>
+                  <span>Emergency &amp; Substitution Workflows</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Implemented emergency reporting and substitute eligibility checks that automatically mark original duties as excused while tracking substitute attendance separately.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800">
+                <div class="flex items-center gap-2.5 font-semibold text-sm text-slate-900 dark:text-white mb-1.5">
+                  <i class="fa-solid fa-database text-indigo-600 dark:text-indigo-400"></i>
+                  <span>Seeded Dataset &amp; E2E Acceptance</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Preloaded realistic seeded data (<strong>50 users, 150 duty slots, 195 assignments, 780 attendance records</strong>) with one-click reset and executed end-to-end acceptance tests.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Featured Project 2: QA & Testing Showcase -->
+    <section id="qa-audit" class="py-16 sm:py-20 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <p class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-semibold mb-2">Quality Assurance &amp; Security Auditing</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">QA &amp; Defect Triage Showcase</h2>
+        </div>
+
+        <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="p-6 sm:p-8 lg:p-10">
+            <!-- Header -->
+            <div class="mb-6">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-xs font-medium bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 mb-3">
+                <i class="fa-solid fa-bug-slash"></i>
+                <span>End-to-End QA &amp; Defect Audit</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-3">Learning Management System (LMS) — End-to-End QA &amp; Defect Audit</h3>
+              <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                Comprehensive manual exploratory, functional, UI/UX, and role-based permission testing of a multi-module Learning Management System, uncovering and documenting <strong class="font-semibold text-slate-800 dark:text-slate-100">18 actionable defects</strong> across Dashboard, Gradebook, AI Study Tools, and Reporting modules.
+              </p>
+            </div>
+
+            <!-- QA Methodology Badges -->
+            <div class="flex flex-wrap gap-2 mb-8">
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/50">Manual Testing</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/50">RBAC Security Testing</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/50">Defect Triage</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/50">Exploratory Testing</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/50">Regression &amp; UI/UX Audit</span>
+            </div>
+
+            <!-- Summary Metrics Banner -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+                <div class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-mono">18</div>
+                <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Total Defects Logged</div>
+              </div>
+              <div class="p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/80 dark:border-rose-900/50">
+                <div class="text-2xl sm:text-3xl font-bold text-rose-600 dark:text-rose-400 font-mono">9</div>
+                <div class="text-xs font-medium text-rose-700 dark:text-rose-300 mt-1">High Severity (3 RBAC Critical)</div>
+              </div>
+              <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/50">
+                <div class="text-2xl sm:text-3xl font-bold text-amber-600 dark:text-amber-400 font-mono">7</div>
+                <div class="text-xs font-medium text-amber-700 dark:text-amber-300 mt-1">Medium Severity</div>
+              </div>
+              <div class="p-4 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200/80 dark:border-sky-900/50">
+                <div class="text-2xl sm:text-3xl font-bold text-sky-600 dark:text-sky-400 font-mono">2</div>
+                <div class="text-xs font-medium text-sky-700 dark:text-sky-300 mt-1">Low Severity</div>
+              </div>
+            </div>
+
+            <!-- Interactive Defect Tracker Filter Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-200 dark:border-slate-800">
+              <div class="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
+                <i class="fa-solid fa-table-list text-emerald-600 dark:text-emerald-400"></i>
+                <span>Interactive Defect Tracker Sample</span>
+              </div>
+
+              <!-- Filter Buttons -->
+              <div id="bug-filter-bar" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter defects by severity">
+                <button type="button" data-filter="all" class="bug-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition-colors">
+                  All Representative Bugs
+                </button>
+                <button type="button" data-filter="high" class="bug-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                  High / Security
+                </button>
+                <button type="button" data-filter="medium" class="bug-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                  Medium
+                </button>
+                <button type="button" data-filter="low" class="bug-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                  Low
+                </button>
+              </div>
+            </div>
+
+            <!-- Rendered Defect Cards Container -->
+            <div id="defect-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Populated via JS for crisp filtering & inspection -->
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills & Competencies Section -->
+    <section id="skills" class="py-16 sm:py-20 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <p class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-semibold mb-2">Technical Toolkit</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Skills &amp; Competencies</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Category 1: Full-Stack Development -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">Full-Stack Development</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">React</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">TypeScript</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Vite</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Node.js</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Express</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">REST APIs</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">HTML5 / CSS3</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Database & Modeling -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                <i class="fa-solid fa-database"></i>
+              </div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">Database &amp; Modeling</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">MySQL 8</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Relational Schema Design (ERD)</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">SQL Seeding &amp; Data Integrity</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Quality Assurance & Testing -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <i class="fa-solid fa-vial-circle-check"></i>
+              </div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">Quality Assurance &amp; Testing</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Functional &amp; Exploratory Testing</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">RBAC &amp; Permission Auditing</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Defect Lifecycle Management</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Acceptance Criteria &amp; Test Case Design</span>
+            </div>
+          </div>
+
+          <!-- Category 4: Product & Agile Tools -->
+          <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <i class="fa-solid fa-diagram-project"></i>
+              </div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">Product &amp; Agile Tools</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Software Requirements Specification (SRS)</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Jira</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Git &amp; GitHub</span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Figma</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl bg-slate-900 dark:bg-slate-900/90 border border-slate-800 p-8 sm:p-12 text-center text-white shadow-lg">
+          <p class="text-xs font-mono uppercase tracking-wider text-indigo-400 font-semibold mb-3">Let’s Connect</p>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mb-4">Ready to Build &amp; Ship Reliable Software</h2>
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+            Whether you’re looking for a Full-Stack Developer who writes testable, well-documented code or a QA Engineer who catches critical edge cases before release, feel free to reach out.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3.5">
+            <!-- Copy Email Button -->
+            <button id="copy-email-btn" type="button" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors shadow-sm">
+              <i class="fa-regular fa-copy"></i>
+              <span id="email-display">reham.dev@example.com</span>
+            </button>
+
+            <!-- GitHub Profile Link -->
+            <a href="https://github.com/Reham244" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition-colors">
+              <i class="fa-brands fa-github"></i>
+              <span>GitHub (Reham244)</span>
+            </a>
+
+            <!-- Jira Project Link -->
+            <a href="https://rehamhsn2002.atlassian.net/jira/software/projects/DUT/boards/3/backlog?atlOrigin=eyJpIjoiMzkzMWIyNGU1MmE5NDVhNWIwMDAwMmI1MmE2OGViOGIiLCJwIjoiaiJ9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition-colors">
+              <i class="fa-brands fa-jira text-blue-400"></i>
+              <span>Jira Project Board</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>&copy; <span id="current-year">2026</span> Reham. Built with clean code &amp; thorough testing.</p>
+      <div class="flex items-center gap-5">
+        <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Top</a>
+        <a href="https://github.com/Reham244" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">GitHub</a>
+        <a href="https://rehamhsn2002.atlassian.net/jira/software/projects/DUT/boards/3/backlog?atlOrigin=eyJpIjoiMzkzMWIyNGU1MmE5NDVhNWIwMDAwMmI1MmE2OGViOGIiLCJwIjoiaiJ9" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Jira</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Modal: SRS & Acceptance Test Highlights (Project 1) -->
+  <div id="srs-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="srs-modal-title">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <i class="fa-solid fa-file-contract"></i>
+          </span>
+          <h3 id="srs-modal-title" class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+            SRS &amp; End-to-End Acceptance Highlights
+          </h3>
+        </div>
+        <button id="close-srs-modal" type="button" aria-label="Close modal" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto space-y-6 text-sm text-slate-600 dark:text-slate-300">
+        <!-- Architecture & Rules -->
+        <div>
+          <h4 class="font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+            Core Business Rules &amp; System Constraints
+          </h4>
+          <ul class="space-y-2 pl-4 list-disc text-xs sm:text-sm">
+            <li><strong>Stage-Scoped Isolation (BR-01 &amp; BR-19):</strong> Each of the 4 stages (Foundation, Elementary, Middle, High) stores independent snack, break, and dismissal slots. Heads of Stage can only view and manage their assigned stage.</li>
+            <li><strong>Conflict Prevention (BR-03 &amp; BR-04):</strong> The backend blocks duplicate assignments to the same slot and prevents assigning a teacher to overlapping duty time windows.</li>
+            <li><strong>Excused Substitution Accounting (BR-10 &amp; BR-13):</strong> Assigning an eligible, conflict-free substitute sets the original teacher’s record to <code>Substituted</code> (excused, not counted as missed) while tracking the substitute’s attendance separately.</li>
+            <li><strong>Accurate Statistics Calculation (BR-06 &amp; BR-07):</strong> Unmarked duty records are displayed separately and excluded from missed-duty penalties.</li>
+          </ul>
+        </div>
+
+        <!-- 9-Table Relational Schema -->
+        <div>
+          <h4 class="font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+            Normalized 9-Table MySQL Schema
+          </h4>
+          <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">stages</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">users</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">areas</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">duty_types</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">duty_slots</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">assignments</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">attendance_records</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">substitutions</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">emergency_reports</span>
+          </div>
+        </div>
+
+        <!-- Executed Acceptance Test Checklist -->
+        <div>
+          <h4 class="font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Verified End-to-End Acceptance Scenarios
+          </h4>
+          <div class="space-y-2 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/50 flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 mt-0.5"></i>
+              <span><strong>AC-01 Role &amp; Permission Enforcement:</strong> Verified Teachers see personal duty-day permission notices and own schedules only, while Heads of Stage are isolated to their assigned stage.</span>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/50 flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 mt-0.5"></i>
+              <span><strong>AC-02 Emergency-to-Substitution Flow:</strong> Reported emergency as Teacher, verified Supervisor alert, assigned conflict-free substitute, and confirmed status updated to <em>Substituted</em>.</span>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/50 flex items-start gap-2.5">
+              <i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 mt-0.5"></i>
+              <span><strong>AC-03 Attendance &amp; Live Statistics Sync:</strong> Marked Present, Late, and Absent statuses on digital cards and verified real-time stage attendance rate updates and database reset integrity.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 flex justify-end">
+        <button id="close-srs-modal-footer" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-slate-800 text-white hover:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
+          Close Overview
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. Representative Defect Data (LMS Audit)
+    // ==========================================
+    const DEFECT_RECORDS = [
+      {
+        id: 'BUG-009 & BUG-010',
+        severity: 'high',
+        severityLabel: 'High • Permission / RBAC',
+        module: 'Reports Management',
+        title: 'Unauthorized School-Wide Course & Grade Data Exposure',
+        description: 'Standard Teacher accounts are exposed to school-wide course work data (591 courses) and unassigned grade levels in Reports Management due to missing role-based query filtering.'
+      },
+      {
+        id: 'BUG-005',
+        severity: 'high',
+        severityLabel: 'High • Gradebook State',
+        module: 'Gradebook Module',
+        title: 'Stale Assessment Score State & Locked Editing',
+        description: 'Newly created assessment score cards retain stale cached values from prior entries and lock score input fields from subsequent edits.'
+      },
+      {
+        id: 'BUG-006 & BUG-007',
+        severity: 'high',
+        severityLabel: 'High • Media & AI Playback',
+        module: 'AI Study Tools',
+        title: 'Blocked Visual Aids & Stuck Lesson Audio Narration',
+        description: 'AI-generated visual study aids fail with false-positive safety filter errors, while lesson audio narration players remain stuck at 0:00 duration.'
+      },
+      {
+        id: 'BUG-017',
+        severity: 'high',
+        severityLabel: 'High • Accessibility & Rendering',
+        module: 'Analytics Heat Map',
+        title: 'Low-Contrast Dark-on-Dark Text Rendering',
+        description: 'Performance Heat Map renders dark numerical text over dark background cells, failing WCAG contrast standards and making student scores unreadable.'
+      },
+      {
+        id: 'BUG-001 & BUG-003',
+        severity: 'medium',
+        severityLabel: 'Medium • Navigation',
+        module: 'Teacher Dashboard',
+        title: 'Unconditional Redirects on Dashboard Cards & Quick Actions',
+        description: 'Dashboard statistics cards and Quick Action shortcuts unconditionally route users to the general All Courses list instead of context-filtered views.'
+      },
+      {
+        id: 'BUG-004',
+        severity: 'low',
+        severityLabel: 'Low • UX / Sorting',
+        module: 'Gradebook Filters',
+        title: 'Non-Chronological Grading Period Dropdown Order',
+        description: 'Gradebook grading period dropdown displays academic quarters out of chronological sequence (Q3, Q4, Q1, Q2) instead of Q1–Q4.'
+      }
+    ];
+
+    // ==========================================
+    // 2. Render Defect Cards with Severity Filter
+    // ==========================================
+    function renderDefects(filter = 'all') {
+      const container = document.getElementById('defect-list');
+      if (!container) return;
+
+      const filtered = filter === 'all'
+        ? DEFECT_RECORDS
+        : DEFECT_RECORDS.filter(bug => bug.severity === filter);
+
+      container.innerHTML = filtered.map(bug => {
+        let badgeClasses = '';
+        if (bug.severity === 'high') {
+          badgeClasses = 'bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300 border-rose-200 dark:border-rose-800/60';
+        } else if (bug.severity === 'medium') {
+          badgeClasses = 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border-amber-200 dark:border-amber-800/60';
+        } else {
+          badgeClasses = 'bg-sky-100 text-sky-800 dark:bg-sky-950/80 dark:text-sky-300 border-sky-200 dark:border-sky-800/60';
+        }
+
+        return `
+          <div class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between transition-all hover:border-slate-300 dark:hover:border-slate-700">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <span class="font-mono text-xs font-bold text-slate-900 dark:text-white">${bug.id}</span>
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold border ${badgeClasses}">
+                  ${bug.severityLabel}
+                </span>
+              </div>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-1.5">${bug.title}</h4>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">${bug.description}</p>
+            </div>
+            <div class="pt-2.5 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
+              <span>Module: ${bug.module}</span>
+              <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Logged &amp; Triaged</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 3. Toast Notification Utility
+    // ==========================================
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium shadow-lg border border-slate-700 transition-all duration-300 translate-y-2 opacity-0';
+      toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400"></i><span>${message}</span>`;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // ==========================================
+    // 4. Initialize Interactive Controls
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initial Defect Render
+      renderDefects('all');
+
+      // Defect Filter Button Listeners
+      const filterButtons = document.querySelectorAll('.bug-filter-btn');
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach(b => {
+            b.classList.remove('bg-indigo-600', 'text-white');
+            b.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+          });
+          btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+          btn.classList.add('bg-indigo-600', 'text-white');
+
+          renderDefects(btn.dataset.filter);
+        });
+      });
+
+      // Dark / Light Mode Toggle
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+
+      // Respect saved preference or OS preference
+      const savedTheme = localStorage.getItem('reham-portfolio-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        htmlEl.classList.add('dark');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = htmlEl.classList.toggle('dark');
+        localStorage.setItem('reham-portfolio-theme', isDark ? 'dark' : 'light');
+        if (isDark) {
+          themeIcon.classList.replace('fa-moon', 'fa-sun');
+        } else {
+          themeIcon.classList.replace('fa-sun', 'fa-moon');
+        }
+      });
+
+      // Mobile Navigation Menu
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // SRS & Acceptance Highlights Modal
+      const srsModal = document.getElementById('srs-modal');
+      const openModalBtn = document.getElementById('open-srs-modal');
+      const closeModalBtns = [
+        document.getElementById('close-srs-modal'),
+        document.getElementById('close-srs-modal-footer')
+      ];
+
+      function openModal() {
+        srsModal.classList.remove('hidden');
+        srsModal.classList.add('flex');
+      }
+
+      function closeModal() {
+        srsModal.classList.add('hidden');
+        srsModal.classList.remove('flex');
+      }
+
+      openModalBtn.addEventListener('click', openModal);
+      closeModalBtns.forEach(btn => btn && btn.addEventListener('click', closeModal));
+      srsModal.addEventListener('click', (e) => {
+        if (e.target === srsModal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !srsModal.classList.contains('hidden')) closeModal();
+      });
+
+      // Copy Email to Clipboard (iFrame-safe fallback using execCommand)
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const emailText = document.getElementById('email-display').textContent.trim();
+
+      copyEmailBtn.addEventListener('click', () => {
+        const tempInput = document.createElement('input');
+        tempInput.value = emailText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast(`Copied ${emailText} to clipboard`);
+        } catch (err) {
+          showToast(`Email: ${emailText}`);
+        }
+        document.body.removeChild(tempInput);
+      });
+    });
+  </script>
+</body>
+</html>
